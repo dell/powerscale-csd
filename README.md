@@ -109,6 +109,12 @@ intended to be supported through a community driven process.
 If you encounter any issues, please file an
 [issue](https://github.com/dell/powerscale-csd/issues).
 
+## Primary contributor and maintainer
+
+Kirankumar Bhusanurmath (Kirankumar.Bhusanurmath@dell.com), Dell Technologies, is the
+primary contributor and a maintainer of this project. Questions about maintenance,
+reviews, and releases can be directed to this address.
+
 ## License
 
 This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE)
