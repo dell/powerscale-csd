@@ -62,11 +62,11 @@ Extensions validator and tooling:
 git clone https://github.com/cloudera/cm_ext.git
 cd cm_ext && mvn install
 
-# Validate the CSD
-java -jar validator/target/validator.jar -s descriptor/service.sdl
+# Validate the CSD (--add-opens is required on JDK 16+; omit it on JDK 8/11)
+java --add-opens java.base/java.lang=ALL-UNNAMED -jar validator/target/validator.jar -s descriptor/service.sdl
 
 # Package as JAR
-jar cf PowerScale-1.1.0.jar META-INF/ descriptor/ scripts/ images/
+jar cf PowerScale-2.0.0.jar META-INF/ descriptor/ scripts/ images/
 ```
 
 ## Installation
@@ -98,7 +98,7 @@ jar cf PowerScale-1.1.0.jar META-INF/ descriptor/ scripts/ images/
 
 | Component | Minimum Version |
 |-----------|----------------|
-| CDP Private Cloud Base | 7.1.7 |
+| CDP Private Cloud Base | 7.3.X |
 | PowerScale OneFS | 8.2 |
 
 ## Support

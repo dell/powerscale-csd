@@ -18,8 +18,8 @@
   "name" : "POWERSCALE",
   "label" : "Dell PowerScale",
   "description" : "Dell PowerScale is a distributed scale-out filesystem.",
-  "version" : "1.1.0",
-  "compatibility" : { "cdhVersion" : { "min" : "7.1.7"} },
+  "version" : "2.0.0",
+  "compatibility" : { "cdhVersion" : { "min" : "7.3.1"} },
   "runAs" : {
     "user" : "hdfs",
     "group" : "hdfs"
@@ -72,6 +72,23 @@
       "primary" : "hdfs"
     }
   ],
+  "roles" : [
+    {
+      "name" : "STORAGEOPS_PLACEHOLDER",
+      "label" : "Storage Operations role",
+      "pluralLabel" : "Storage Operations roles",
+      "startRunner" : {
+        "program" : "scripts/storageOpsControl.sh"
+      },
+      "kerberosPrincipals" : [
+        {
+            "name" : "powerscale_principal",
+            "primary" : "${principal}",
+            "instance" : "${host}"
+        }   
+      ]
+    }
+  ],
   "gateway" : {
     "alternatives" : {
       "name" : "hadoop-conf",
@@ -119,7 +136,16 @@
   "kerberos" : "${kerberos_authentication}",
   "providesDfs" : {
     "fileSystemUri" : "${default_fs_name}",
-    "webInterface" : "${webhdfs_url}"
+    "webInterface" : "${webhdfs_url}",
+    "roleName" : "STORAGEOPS_PLACEHOLDER",
+    "storageOperationsInvocation" : {
+      "environmentVariables" : {
+        "CONF_SUBDIR" : "hadoop-conf",
+        "HDFS_KEYTAB" : "{{CONF_DIR}}/powerscale.keytab",
+        "SCM_KERBEROS_PRINCIPAL": "${principal}/${host}",
+        "KERBEROS_ENABLED" : "${kerberos_authentication}"
+      }
+    }
   },
     "serviceDependencies" : [
         {"name" : "KMS"}
